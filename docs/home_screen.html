@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<title>Stitch Design</title>
+<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter:wght@400;500;700;900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#4F46E5",
+            "background-light": "#F9FAFB",
+            "background-dark": "#1E3A8A",
+          },
+          fontFamily: {
+            "display": ["Inter"]
+          },
+          borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+    #card-details-overlay {
+        transform: translateY(100%);
+        transition: transform 0.3s ease-in-out;
+    }
+    #card-details-overlay.active {
+        transform: translateY(0);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col justify-between overflow-x-hidden">
+<div class="flex-grow">
+<header class="flex items-center justify-between p-4 bg-background-dark">
+<div class="w-8"></div>
+<h1 class="text-xl font-bold text-white flex-1 text-center">My Cards</h1>
+<button class="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-white">
+<span class="material-symbols-outlined text-xl">add</span>
+</button>
+</header>
+<main class="p-4 space-y-4">
+<div class="flex flex-col gap-4">
+<div class="rounded-lg bg-white/10 p-4 shadow-sm backdrop-blur-sm">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 flex-shrink-0 rounded-lg bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDpwWI9KBSpthzXbg_TOlehXjLSGmWCHs9PiL6lBvxzxEX48nbUlxc9fQxf4ajzUy6NFKJL7Dm5s2UtRK0XjCkejmw6c3-ATWBNbLdxP_kgncXmIc_x1T_lFIQnyACRp18q1VmSIKuaUZVr-XJ3ey4F3QZAZSUmbJE5sPg1iNVyJHozxWrO-hBXm6VBSktV277lA0t7Q7yZ6waWP6a8sn1sWxuyNWvjLgnzhWpFkyJlhlf3ZQKCeQBDfgOmQMOs6tin5tOXMzcIYw");'></div>
+<div class="flex-1">
+<p class="font-semibold text-gray-200">Bank of America</p>
+<p class="text-sm text-gray-400">•••• 4567</p>
+</div>
+<img alt="Visa" class="h-6 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-N8-yLzqqBqNmcBdCGRHgs9pppuIwDzbdM0dUpv4BCn7mbFdRo8TjAwix7lOerks9zOt5iQthP9VxjPdxDgMPUjYAW9WKT25RpQb0_T6W939zexJCpsJLjO4x88fq_wbuX5TvwRvNsvKpzIAXOej1G4GvNVDWUQPz7h05rmeebLNTvG80jYmawLcKWwKDUF_FzWDaKbqNP5HR106JNPXdT9aOF873g4HKhllKiSs_ZfIgaRszsmmy6XHS7GgXLiHfzzCjxegRAA"/>
+</div>
+<div class="mt-4 flex justify-end gap-2">
+<button class="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-white" data-card-number="1234 5678 9012 4567" data-cvv="123" data-expiry="12/26" data-name="Jane Doe" onclick="showCardDetails(this)">
+<span class="material-symbols-outlined text-xl">visibility</span>
+</button>
+<button class="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-white">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+</div>
+</div>
+<div class="rounded-lg bg-white/10 p-4 shadow-sm backdrop-blur-sm">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 flex-shrink-0 rounded-lg bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB36n-2aCCw7eClJomY6wnzNMd7HfD9cp9sulW96Ud8nsybiPrMlak1KqKJKof0Y0ojOEiyIAzY60ELV25mr83E6ZYX9RAz-vBC1rzIbZK-_56jqlM2Tr5S12eEgNvM-U58aB8oBRDf-uGCt5Q-9KFHNz4_CTUJgV6VJi6DBo8nYBwe9215u8p4YpFJXJ86a1luYLzg099xkcLQ6SPBM9JWsD-mBVTaf915X-xO4syFJahQqRT33x0edV-weqgzHquk8ftyQ0BTLw");'></div>
+<div class="flex-1">
+<p class="font-semibold text-gray-200">Chase</p>
+<p class="text-sm text-gray-400">•••• 8901</p>
+</div>
+<img alt="Mastercard" class="h-6 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaiuhmBUk5xzl0IAE6xOHOrBEfQwJivkO94IACWCGf_mcmzniszeFqu6IWhTjd2RWyp0TCb5Pql_sFJq8AOHIFkdJ3LRpOCE8blD7C6ur4EgDn0y6wVhXKe1FECuJ4iykVDVYU4ggx6Jhluo6Jlqmdc7gyl2b1qFyqR3cKSakKlUNu64_mbe-Feoyp8jL2u8HOc0qXwsTIfYyrPeRIcff6N6dDLnMxugaw7hI4mA7zJf31c44E863LjQe5fgmyH9jKlhI2U0htrQ"/>
+</div>
+<div class="mt-4 flex justify-end gap-2">
+<button class="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-white" data-card-number="9876 5432 1098 8901" data-cvv="456" data-expiry="08/25" data-name="John Smith" onclick="showCardDetails(this)">
+<span class="material-symbols-outlined text-xl">visibility</span>
+</button>
+<button class="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-white">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+</div>
+</div>
+<div class="rounded-lg bg-white/10 p-4 shadow-sm backdrop-blur-sm">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 flex-shrink-0 rounded-lg bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuACGky4v-jSDkABqHserB_Gh8XOBFQ9th8vTeQBEpffQtQGNd1ekqjKO9vBuV6U6Hayfp1ujUJ81uiaoVXmuntYZjdlKOTIFAugMYLQYqF1leVbyvu7ukSkLl-XhCAey2rDgiIAn7vOg3-grRfTMSH1QjWzj0QJ4HwI9QHFRPHt_dqTOpYY2Q72DLPhi--SywnCK-gkJJo4Xi2hwOTJEF17qQe8hmpgtOXDnVFZxZQmDDoKxnuZf-8grd7YCfspwgbwRcCmCDn8yA");'></div>
+<div class="flex-1">
+<p class="font-semibold text-gray-200">Capital One</p>
+<p class="text-sm text-gray-400">•••• 2345</p>
+</div>
+<img alt="Visa" class="h-6 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLIckBdKBctVtoc_RKCvabnEvvV-_0bm2leusDQ9u5_QMPcDFHgUuUfvksBHvGvSZIWIpgFUBnmTpSCyacJ9GnLGfLsQNMBkq3XbDiKhRA99vhZfINPvACvACXa44FLJ0bVCgWv3Dkg3zZJWldLAf7ozfjbJ1WmEs3WkUe7B2H-zmrvzMhDxsjk5zw1rtrFQynTjZUjddXnSqnLMTvDmJt12V__4h_qSwii8eqX8CYgVVv7r4eMCpylhiIScQ3JeUex80d3VkKMg"/>
+</div>
+<div class="mt-4 flex justify-end gap-2">
+<button class="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-white" data-card-number="5555 6666 7777 2345" data-cvv="789" data-expiry="11/27" data-name="Emily Jones" onclick="showCardDetails(this)">
+<span class="material-symbols-outlined text-xl">visibility</span>
+</button>
+<button class="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-white">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+</div>
+</div>
+<div class="rounded-lg bg-white/10 p-4 shadow-sm backdrop-blur-sm">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 flex-shrink-0 rounded-lg bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAlMf8AUapeyMvdWuPOsjq8NL-oh_xz5lGdVA11I0u-1AiAygzT_o0gHiQ-iPazujrGw9krELFZQ_pHEmDOHXkTrMhj0UvDTlE8b8-gBcdR0rDK_AmNcwNNZbQJrLIxo2YjQv4Ayl0vcLcideCGyBmI5-S0MEB1PrOqNlFwD7EtoxTlc__TSdTjpnJQcGtUS0-w608HowHRZmYSCSZjWkQ8Yww_geUnU6QumI-M0zX3WrLGXR3SOeEWtdvIsfuISLRTvedDHOfSQQ");'></div>
+<div class="flex-1">
+<p class="font-semibold text-gray-200">American Express</p>
+<p class="text-sm text-gray-400">•••• 6789</p>
+</div>
+<img alt="American Express" class="h-6 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGwXTJkKMZfVPSASsYvspofwWc7h0DEypn2TvN8nwVSl0UByO6-nvvZgUNi2h7tkaq4AOeubkPAvpLJcB0Aj5E9D5Ht88y02ZvfHjS6n9MgEXSoMMR1IdHLK-Z0lquyftsSDyxyT5sLSB9Zfyz6PIS58IBY4G3Nu0kgomSmGAVkaNGLlcqGRzUuIWtvniFmsXFsLgoPXTiBfB0avVWchWH13P4ObjDrXdzArfQBJqd-oiYM77DB2vHao__Xcux2nzygjckzG-0hw"/>
+</div>
+<div class="mt-4 flex justify-end gap-2">
+<button class="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-white" data-card-number="3782 822463 67890" data-cvv="1234" data-expiry="01/28" data-name="Michael Brown" onclick="showCardDetails(this)">
+<span class="material-symbols-outlined text-xl">visibility</span>
+</button>
+<button class="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-white">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<footer class="sticky bottom-0 border-t border-blue-900/50 bg-background-dark/80 backdrop-blur-sm">
+<nav class="flex items-center justify-around px-4 pt-2 pb-5">
+<a class="flex flex-col items-center gap-1 text-white" href="#">
+<div class="flex h-8 w-16 items-center justify-center rounded-full bg-white/20">
+<span class="material-symbols-outlined">credit_card</span>
+</div>
+<span class="text-xs font-medium">My Cards</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-400" href="#">
+<div class="flex h-8 w-16 items-center justify-center rounded-full">
+<span class="material-symbols-outlined">settings</span>
+</div>
+<span class="text-xs font-medium">Settings</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-400" href="#">
+<div class="flex h-8 w-16 items-center justify-center rounded-full">
+<span class="material-symbols-outlined">help</span>
+</div>
+<span class="text-xs font-medium">Help</span>
+</a>
+</nav>
+</footer>
+<div class="fixed inset-x-0 bottom-0 z-50 bg-gray-900/70 backdrop-blur-sm" id="card-details-overlay">
+<div class="bg-gray-800 p-6 rounded-t-2xl">
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-lg font-bold text-white">Card Details</h2>
+<button class="text-gray-400" onclick="hideCardDetails()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="space-y-4">
+<div>
+<p class="text-xs text-gray-400">Card Number</p>
+<p class="text-lg font-mono text-white" id="overlay-card-number"></p>
+</div>
+<div class="flex gap-4">
+<div class="flex-1">
+<p class="text-xs text-gray-400">Expiry Date</p>
+<p class="text-lg font-mono text-white" id="overlay-expiry"></p>
+</div>
+<div class="flex-1">
+<p class="text-xs text-gray-400">CVV</p>
+<p class="text-lg font-mono text-white" id="overlay-cvv"></p>
+</div>
+</div>
+<div>
+<p class="text-xs text-gray-400">Cardholder Name</p>
+<p class="text-lg text-white" id="overlay-name"></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+    function showCardDetails(button) {
+        const overlay = document.getElementById('card-details-overlay');
+        document.getElementById('overlay-card-number').textContent = button.dataset.cardNumber;
+        document.getElementById('overlay-cvv').textContent = button.dataset.cvv;
+        document.getElementById('overlay-name').textContent = button.dataset.name;
+        document.getElementById('overlay-expiry').textContent = button.dataset.expiry;
+        overlay.classList.add('active');
+    }
+    function hideCardDetails() {
+        const overlay = document.getElementById('card-details-overlay');
+        overlay.classList.remove('active');
+    }
+</script>
+
+</body></html>

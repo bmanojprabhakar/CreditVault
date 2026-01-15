@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafePocket Splash Screen</title>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#1d3e8b",
+              "background-light": "#f6f6f8",
+              "background-dark": "#121620",
+              accent: "#3B82F6",
+              secondary: "#F3F4F6",
+            },
+            fontFamily: {
+              display: ["Inter"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px"
+            },
+          },
+        },
+      };
+    </script>
+<style>
+      .vault-icon path:nth-child(1) {
+        fill: #3b82f6;
+      }
+      .vault-icon path:nth-child(2) {
+        fill: #1d3e8b;
+      }
+      .vault-icon path:nth-child(3) {
+        fill: #f3f4f6;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="flex h-screen w-full flex-col items-center justify-center bg-primary p-6">
+<div class="flex flex-col items-center gap-6 text-center">
+<div class="flex h-32 w-32 items-center justify-center rounded-full bg-background-light dark:bg-background-dark">
+<svg class="vault-icon h-20 w-20" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+<path d="M224 48H32A16 16 0 0 0 16 64v128a16 16 0 0 0 16 16h192a16 16 0 0 0 16-16V64a16 16 0 0 0-16-16ZM32 64h192v24H32Z"></path>
+<path d="M128 120a40 40 0 1 0 40 40a40 40 0 0 0-40-40Zm0 64a24 24 0 1 1 24-24a24 24 0 0 1-24 24Z"></path>
+<path d="M128 148a12 12 0 1 1 12-12a12 12 0 0 1-12 12Z"></path>
+</svg>
+</div>
+<div class="flex flex-col items-center gap-2">
+<h1 class="text-4xl font-bold text-white">SafePocket</h1>
+<p class="text-lg text-secondary">Safe Cards, always at hand.</p>
+</div>
+</div>
+</div>
+
+</body></html>
